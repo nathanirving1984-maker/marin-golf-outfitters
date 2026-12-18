@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marin Golf Outfitters — demo store</title>
+<meta name="description" content="A demo golf shop for Marin County, CA. Clubs, balls and layers for mornings that start in the fog. Not a real store.">
+<meta name="theme-color" content="#E8ECE8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='11' fill='%231D4A38'/%3E%3Cpath d='M16 3v15' stroke='%23EE6A4B' stroke-width='2.5'/%3E%3Cpath d='M16 3l8 3.5-8 3.5z' fill='%23EE6A4B'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Marin Golf Outfitters, home">
+      <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <circle cx="19" cy="24" r="13" fill="#1D4A38"/>
+        <g fill="#E8ECE8" opacity=".55"><circle cx="14" cy="22" r="1.4"/><circle cx="19" cy="19" r="1.4"/><circle cx="24" cy="23" r="1.4"/><circle cx="17" cy="28" r="1.4"/><circle cx="23" cy="29" r="1.4"/><circle cx="12" cy="28" r="1.2"/></g>
+        <path d="M19 3v17" stroke="#12241C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M19 3l11 4.5L19 12z" fill="#EE6A4B"/>
+      </svg>
+      <span class="brand-name">Marin Golf<br>Outfitters</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#shop">Shop</a>
+      <a href="#fitter">Club fitter</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#faq">FAQ</a>
+      <a href="#range-club" class="nav-cta">Range Club</a>
+    </nav>
+
+    <div class="nav-tools">
+      <form class="search" role="search" id="searchForm" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Search the shop" aria-label="Search products" tabindex="-1">
+        <button type="button" class="icon-btn search-toggle" id="searchToggle" aria-label="Open search" aria-expanded="false">
+          <svg class="ico ico-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          <svg class="ico ico-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </form>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open bag, 0 items">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="menu" id="menu">
+    <div class="menu-inner">
+      <a href="#shop">Shop</a>
+      <a href="#fitter">Club fitter</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#faq">FAQ</a>
+      <a href="#range-club">Join the Range Club</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-ball" id="heroBall">
+        <canvas id="ball" width="560" height="560" role="img" aria-label="A golf ball that tilts to follow your cursor or finger"></canvas>
+        <div class="ball-shadow" aria-hidden="true"></div>
+      </div>
+      <div class="hero-copy">
+        <h1 id="headline">Golf gear for mornings that start in the fog.</h1>
+        <p class="lede">Fitted clubs, soft-feel balls and layers built for a 7 a.m. tee time in Marin County. Build your bag here, or come hit a few on the range.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary magnetic" href="#shop"><span>Shop new arrivals</span></a>
+          <a class="btn btn-ghost" href="#fitter"><span>Learn more</span><i class="arrow" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Shop numbers">
+    <ul class="wrap stats-list">
+      <li><div class="roll" data-value="4800" role="text" aria-label="4,800"></div><p>fittings on the demo range</p></li>
+      <li><div class="roll" data-value="27" role="text" aria-label="27"></div><p>courses within an hour’s drive</p></li>
+      <li><div class="roll" data-value="9" role="text" aria-label="9"></div><p>seasons in the same shop</p></li>
+      <li><div class="roll" data-value="16" role="text" aria-label="16"></div><p>pieces on the shelf</p></li>
+    </ul>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop section" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Shop by category</h2>
+        <p>Pick a category, tap any piece for details, or drag the grip on a card down into your bag.</p>
+      </div>
+      <div class="shop-bar">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Categories">
+          <span class="pill" id="pill" aria-hidden="true"></span>
+          <button role="tab" class="tab" data-cat="clubs" aria-selected="true" id="tab-clubs">Clubs</button>
+          <button role="tab" class="tab" data-cat="balls" aria-selected="false" id="tab-balls" tabindex="-1">Balls</button>
+          <button role="tab" class="tab" data-cat="gear" aria-selected="false" id="tab-gear" tabindex="-1">Gear</button>
+        </div>
+        <button class="sort-btn" id="sortBtn" type="button" aria-label="Sort: featured. Press to change.">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s-up" d="M7 4v16M3 8l4-4 4 4"/><path class="s-dn" d="M17 20V4m-4 12l4 4 4-4"/></svg>
+          <span id="sortLabel">Featured</span>
+        </button>
+      </div>
+      <p class="results-note" id="resultsNote" hidden></p>
+      <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-clubs" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- FITTER -->
+  <section class="fitter section" id="fitter">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Find your shaft flex in under a minute</h2>
+        <p>Pick a club, set your swing speed, and we’ll match a flex and price. A demo guide, not a real fitting.</p>
+      </div>
+      <div class="fit-card">
+        <div class="fit-stage">
+          <div class="fit-spinner" id="fitSpinner"><div class="fit-club" id="fitClub"></div></div>
+          <p class="fit-caption" id="fitCaption">Driver</p>
+        </div>
+        <div class="fit-steps">
+          <ol class="fit-dots" id="fitDots" aria-label="Steps">
+            <li class="on"><span>Club</span></li><li><span>Swing</span></li><li><span>Your fit</span></li>
+          </ol>
+          <div class="fit-panels" id="fitPanels">
+            <div class="fit-panel is-active" data-step="0">
+              <h3>Which club are you fitting?</h3>
+              <div class="club-picks" id="clubPicks"></div>
+              <div class="fit-nav"><span></span><button class="btn btn-primary" id="fitNext1" type="button"><span>Next</span></button></div>
+            </div>
+            <div class="fit-panel" data-step="1">
+              <h3>How fast do you swing?</h3>
+              <div class="speed">
+                <div class="speed-track">
+                  <output class="speed-tag" id="speedTag" for="speed"><b id="speedVal">92</b> mph</output>
+                  <input type="range" id="speed" min="60" max="125" value="92" step="1" aria-label="Driver swing speed in miles per hour">
+                </div>
+                <div class="speed-scale"><span>60</span><span>125 mph</span></div>
+              </div>
+              <div class="rec">
+                <div class="rec-flex"><span class="rec-label">Recommended flex</span><div class="rec-swap" id="recSwap"><span id="recFlex">Regular (R)</span></div></div>
+                <div class="rec-price"><span class="rec-label">Fitted price</span><div class="rec-num" id="recPrice">$389</div></div>
+              </div>
+              <div class="fit-nav"><button class="btn btn-ghost btn-sm" id="fitBack2" type="button"><span>Back</span></button><button class="btn btn-primary" id="fitNext2" type="button"><span>See my fit</span></button></div>
+            </div>
+            <div class="fit-panel" data-step="2">
+              <h3>Your fit</h3>
+              <dl class="fit-sum" id="fitSum"></dl>
+              <div class="fit-nav"><button class="btn btn-ghost btn-sm" id="fitBack3" type="button"><span>Back</span></button><button class="btn btn-primary" id="fitAdd" type="button"><span>Add fitted club to bag</span></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section class="lookbook section" id="lookbook">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Four outfits for the first tee</h2>
+        <p>Hover over the stack, or tap it, to fan the cards out. Tap a card to shop the gear.</p>
+      </div>
+      <div class="stack" id="stack" tabindex="0" aria-label="Lookbook cards. Press Enter to fan them out."></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq section" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head">
+        <h2>Questions before you visit</h2>
+        <p>Short answers. Everything here is made up for the demo.</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- RANGE CLUB -->
+  <section class="club section" id="range-club">
+    <div class="wrap club-wrap">
+      <h2 class="shimmer">Join the Range Club</h2>
+      <p>Monthly range-day invites, open fitting bays and the odd sale. This demo never sends a real email.</p>
+      <form class="join" id="joinForm" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <div class="join-field" id="joinField">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="joinMsg">
+          <button type="submit" class="btn btn-primary join-btn" id="joinBtn">
+            <span class="jb-label">Join</span>
+            <svg class="jb-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+        <p class="join-msg" id="joinMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong class="footer-brand">Marin Golf Outfitters</strong>
+      <p>Marin County, California</p>
+    </div>
+    <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#fitter">Club fitter</a><a href="#lookbook">Lookbook</a><a href="#faq">FAQ</a></nav>
+    <p class="demo-note">Demo store, not a real shop. Products, prices and claims are made up, and there is no checkout.</p>
+  </div>
+</footer>
+
+<!-- Overlays -->
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-card">
+    <button class="icon-btn sheet-close" id="sheetClose" aria-label="Close details"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="sheet-art" id="sheetArt"></div>
+    <div class="sheet-body">
+      <div class="sheet-top"><div><p class="sheet-type" id="sheetType"></p><h3 id="sheetTitle"></h3></div><button class="heart" id="sheetHeart" aria-pressed="false" aria-label="Favorite"></button></div>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <fieldset class="opts" id="sheetOpts"><legend id="sheetOptLabel"></legend><div class="opt-row" id="sheetOptRow"></div></fieldset>
+      <div class="sheet-buy"><div class="sheet-price" id="sheetPrice"></div><button class="hold" id="holdBtn" type="button" aria-label="Add to bag. Press and hold to confirm."><span class="hold-fill"></span><span class="hold-label"><span class="hl-idle">Hold to add to bag</span><span class="hl-go">Keep holding…</span><span class="hl-done">Added</span></span></button></div>
+      <p class="hint" id="holdHint">Press and hold the button. Let go early and it empties.</p>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head"><h3 id="drawerTitle">Your bag</h3><button class="icon-btn" id="drawerClose" aria-label="Close bag"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ul class="drawer-list" id="drawerList"></ul>
+  <div class="drawer-foot"><div class="drawer-total"><span>Total</span><strong id="drawerTotal">$0</strong></div><button class="btn btn-primary" disabled><span>Checkout is off in this demo</span></button></div>
+</aside>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <svg viewBox="0 0 120 120" width="46" height="46"><use href="#bagArt"/></svg>
+  <span>Drop here to add to your bag</span>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bagArt" viewBox="0 0 120 120">
+      <rect x="40" y="34" width="40" height="76" rx="16" fill="#1D4A38"/><rect x="36" y="28" width="48" height="12" rx="6" fill="#EE6A4B"/>
+      <rect x="46" y="62" width="28" height="30" rx="8" fill="#E8ECE8" opacity=".35"/>
+      <circle cx="48" cy="20" r="6" fill="#12241C"/><circle cx="62" cy="14" r="6" fill="#12241C"/><circle cx="76" cy="20" r="6" fill="#12241C"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="js/art.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/ball.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
